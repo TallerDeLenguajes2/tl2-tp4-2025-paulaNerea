@@ -1,6 +1,4 @@
 
-// ● [Put] AsignarPedido(int idPedido, int idCadete)
-// ● [Put] CambiarEstadoPedido(int idPedido,int NuevoEstado)
 // ● [Put] CambiarCadetePedido(int idPedido,int idNuevoCadete)
 using Microsoft.AspNetCore.Mvc;
 
@@ -51,15 +49,34 @@ public class CadeteriaController : ControllerBase
     }
 
     [HttpPut("AsignarPedido")]
-    public IActionResult AsignarPedido(int idCadete, int nroPedido) {
+    public IActionResult AsignarPedido(int idCadete, int nroPedido)
+    {
         bool asignado = miCadeteria.AsignarPedido(idCadete, nroPedido);
         if (asignado)
         {
             return Ok("Pedido Asignado con Exito.");
-        }else
-        {
-            return Ok("ERROR - el Pedido o el Cadete no existen en el sistema.");
         }
-        
+        else
+        {
+            return BadRequest("ERROR - el Pedido o el Cadete no Existen en el Sistema.");
+        }
+
+    }
+
+    [HttpPut("CambiarEstadoPedido")]
+    public IActionResult CambiarEstadoPedido(int idPedido,int NuevoEstado)
+    {
+        // Agregar control al recibir no enteros
+        Pedido buscado = miCadeteria.BuscarPedido(idPedido);
+        if (buscado != null)
+        {
+            buscado.CambiarEstado(NuevoEstado);
+            return Ok("Se Cambio el Estado del Pedido.");
+        }
+        else
+        {
+            return BadRequest("ERROR - el Pedido No Existe en el Sistema.");
+        }
+
     }
 }
