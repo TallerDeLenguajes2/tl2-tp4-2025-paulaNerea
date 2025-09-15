@@ -1,5 +1,3 @@
-
-// ● [Put] CambiarCadetePedido(int idPedido,int idNuevoCadete)
 using Microsoft.AspNetCore.Mvc;
 
 namespace tl2_tp4_2025_paulaNerea.Controllers;
@@ -64,7 +62,7 @@ public class CadeteriaController : ControllerBase
     }
 
     [HttpPut("CambiarEstadoPedido")]
-    public IActionResult CambiarEstadoPedido(int idPedido,int NuevoEstado)
+    public IActionResult CambiarEstadoPedido(int idPedido, int NuevoEstado)
     {
         // Agregar control al recibir no enteros
         Pedido buscado = miCadeteria.BuscarPedido(idPedido);
@@ -76,6 +74,20 @@ public class CadeteriaController : ControllerBase
         else
         {
             return BadRequest("ERROR - el Pedido No Existe en el Sistema.");
+        }
+    }
+
+    [HttpPut("CambiarCadetePedido")]
+    public IActionResult CambiarCadetePedido(int idPedido, int idNuevoCadete)
+    {
+        bool reasignado = miCadeteria.AsignarPedido(idNuevoCadete, idPedido);
+        if (reasignado)
+        {
+            return Ok("Pedido re-asignado con Exito.");
+        }
+        else
+        {
+            return BadRequest("ERROR - el Pedido o el Cadete no Existen en el Sistema.");
         }
 
     }
