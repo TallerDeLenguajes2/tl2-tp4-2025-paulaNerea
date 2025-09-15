@@ -10,7 +10,7 @@ namespace tl2_tp4_2025_paulaNerea.Controllers;
 [Route("api/cadeteria")]
 public class CadeteriaController : ControllerBase
 {
-    private Cadeteria miCadeteria = new Cadeteria("Mi Cadeteria", "123");
+    private static Cadeteria miCadeteria = new Cadeteria("Mi Cadeteria", "123");
 
 
     private readonly ILogger<CadeteriaController> _logger;
@@ -42,11 +42,24 @@ public class CadeteriaController : ControllerBase
     }
 
     [HttpPost("AgregarPedido")]
-    public IActionResult AgregarPedido([FromForm] Pedido pedido)
+    public IActionResult AgregarPedido([FromBody] Pedido pedido)
     {
         miCadeteria.CargarPedido(
             pedido.Nro, pedido.Obs, pedido.Cliente.Nombre, pedido.Cliente.Direccion, pedido.Cliente.Telefono, pedido.Cliente.Datos
         );
         return Ok("Pedido Cargado con Éxito");
+    }
+
+    [HttpPut("AsignarPedido")]
+    public IActionResult AsignarPedido(int idCadete, int nroPedido) {
+        bool asignado = miCadeteria.AsignarPedido(idCadete, nroPedido);
+        if (asignado)
+        {
+            return Ok("Pedido Asignado con Exito.");
+        }else
+        {
+            return Ok("ERROR - el Pedido o el Cadete no existen en el sistema.");
+        }
+        
     }
 }

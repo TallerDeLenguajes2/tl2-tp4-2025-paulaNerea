@@ -18,6 +18,12 @@ public class Cadeteria
     {
         this.nombre = nombre;
         this.telefono = telefono;
+
+        // Cargar cadetes "de prueba" para probar endpoints
+        Cadetes.Add(new Cadete(1, "Juan Pérez", "Calle 123", "111-222"));
+        Cadetes.Add(new Cadete(2, "Ana López", "Av. Siempreviva", "333-444"));
+        Cadetes.Add(new Cadete(3, "Carlos Díaz", "Ruta 8", "555-666"));
+
     }
 
     //--- Manejo de Cadetes ---
@@ -98,7 +104,6 @@ public class Cadeteria
     }
 
     //  --- Informe ---
-
     public List<string> InformeFinal()
     {
         List<string> Informe =
