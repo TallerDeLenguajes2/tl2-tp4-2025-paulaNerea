@@ -1,14 +1,1 @@
-[
-  {
-    "Nro": 22,
-    "Obs": "helado",
-    "Cliente": {
-      "Nombre": "Franco",
-      "Direccion": "Tapia",
-      "Telefono": "000",
-      "Datos": "depto"
-    },
-    "Estado": 3,
-    "CadeteAsignado": null
-  }
-]
+[{"Nro":22,"Obs":"helado","Cliente":{"Nombre":"Franco","Direccion":"Tapia","Telefono":"000","Datos":"depto"},"Estado":3,"CadeteAsignado":{"Id":3,"Nombre":"Vanesa","Direccion":"Trancas","Telefono":"3030"}},{"Nro":0,"Obs":"string","Cliente":{"Nombre":"string","Direccion":"string","Telefono":"string","Datos":"string"},"Estado":1,"CadeteAsignado":null}]

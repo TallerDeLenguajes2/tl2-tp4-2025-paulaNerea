@@ -124,10 +124,20 @@ public class Cadeteria
     {
         cadetes = nuevaLista;
     }
-    
+
     public void AgregarListaPedidos(List<Pedido> nuevaLista)
     {
         pedidos = nuevaLista;
+    }
+
+    public List<Pedido> ListaPedidos()
+    {
+        return pedidos;
+    }
+
+    public List<Cadete> ListaCadetes()
+    {
+        return cadetes;
     }
 }
     
