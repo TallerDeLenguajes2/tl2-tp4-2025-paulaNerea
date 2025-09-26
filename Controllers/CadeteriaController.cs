@@ -7,8 +7,6 @@ namespace tl2_tp4_2025_paulaNerea.Controllers;
 public class CadeteriaController : ControllerBase
 {
     private static Cadeteria miCadeteria = new Cadeteria("Mi Cadeteria", "123");
-
-
     private readonly ILogger<CadeteriaController> _logger;
 
     public CadeteriaController(ILogger<CadeteriaController> logger)
