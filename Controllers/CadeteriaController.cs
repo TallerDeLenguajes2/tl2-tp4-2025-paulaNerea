@@ -24,13 +24,13 @@ public class CadeteriaController : ControllerBase
     [HttpGet("GetPedidos")]
     public ActionResult<List<Pedido>> GetPedidos()
     {
-        return cadeteria.Pedidos;
+        return Ok(cadeteria.Pedidos);
     }
 
     [HttpGet("GetCadetes")]
-    public IEnumerable<Cadete> GetCadetes()
+    public ActionResult<Cadete> GetCadetes()
     {
-        return cadeteria.Cadetes;
+        return Ok(cadeteria.Cadetes);
     }
 
     [HttpGet("GetInforme")]

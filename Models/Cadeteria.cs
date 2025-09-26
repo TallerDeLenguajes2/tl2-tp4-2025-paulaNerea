@@ -36,7 +36,10 @@ public class Cadeteria
     public void CargarPedido(int nro, string obs, string nombreCliente, string direccionCliente, string telefonoCliente, string datosCliente)
     {
         Pedido pedido = new Pedido(nro, obs, nombreCliente, direccionCliente, telefonoCliente, datosCliente);
-        pedidos.Add(pedido);
+        if (!ExistePedido(pedido.Nro))
+        {
+            pedidos.Add(pedido);
+        } 
     }
     public void QuitarPedido(int nro)
     {
