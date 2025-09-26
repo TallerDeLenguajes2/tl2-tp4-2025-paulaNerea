@@ -31,3 +31,6 @@ C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-pau
 C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\obj\Debug\net8.0\tl2-tp4-2025-paulaNerea.genruntimeconfig.cache
 C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\obj\Debug\net8.0\ref\tl2-tp4-2025-paulaNerea.dll
 c:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\obj\Debug\net8.0\tl2-tp4-2025-paulaNerea.sourcelink.json
+C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\bin\Debug\net8.0\json\Cadeteria.json
+C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\bin\Debug\net8.0\json\Cadetes.json
+C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP04\tl2-tp4-2025-paulaNerea\bin\Debug\net8.0\json\Pedidos.json

@@ -3,34 +3,41 @@ using Microsoft.AspNetCore.Mvc;
 namespace tl2_tp4_2025_paulaNerea.Controllers;
 
 [ApiController]
-[Route("api/cadeteria")]
-public class CadeteriaController : ControllerBase
+[Route("[controller]")] 
+public class CadeteriaController : ControllerBase 
 {
-    private static Cadeteria miCadeteria = new Cadeteria("Mi Cadeteria", "123");
-    private readonly ILogger<CadeteriaController> _logger;
-
-    public CadeteriaController(ILogger<CadeteriaController> logger)
+    private Cadeteria cadeteria;
+    private accesoDatosCadeteria ADCadeteria;
+    private accesoDatosCadetes ADCadetes;
+    private accesoDatosPedidos ADPedidos;
+    public CadeteriaController()
     {
-        _logger = logger;
-    }
+        ADCadeteria = new accesoDatosCadeteria();
+        ADCadetes = new accesoDatosCadetes();
+        ADPedidos = new accesoDatosPedidos();
+
+        cadeteria = ADCadeteria.Obtener();
+        cadeteria.AgregarListaCadetes(ADCadetes.Obtener());
+        cadeteria.AgregarListaPedidos(ADPedidos.Obtener());
+    } 
 
     [HttpGet("GetPedidos")]
     public ActionResult<List<Pedido>> GetPedidos()
     {
-        return miCadeteria.Pedidos;
+        return cadeteria.Pedidos;
     }
 
     [HttpGet("GetCadetes")]
     public IEnumerable<Cadete> GetCadetes()
     {
-        return miCadeteria.Cadetes;
+        return cadeteria.Cadetes;
     }
 
     [HttpGet("GetInforme")]
     public ActionResult<Informe> GetInforme()
     {
         Informe miInforme = new Informe(
-            "--- INFORME FINAL ---", miCadeteria.InformeFinal()
+            "--- INFORME FINAL ---", cadeteria.InformeFinal()
         );
         return Ok(miInforme);
     }
@@ -38,7 +45,7 @@ public class CadeteriaController : ControllerBase
     [HttpPost("AgregarPedido")]
     public IActionResult AgregarPedido([FromBody] Pedido pedido)
     {
-        miCadeteria.CargarPedido(
+        cadeteria.CargarPedido(
             pedido.Nro, pedido.Obs, pedido.Cliente.Nombre, pedido.Cliente.Direccion, pedido.Cliente.Telefono, pedido.Cliente.Datos
         );
         return Ok("Pedido Cargado con Éxito");
@@ -47,7 +54,7 @@ public class CadeteriaController : ControllerBase
     [HttpPut("AsignarPedido")]
     public IActionResult AsignarPedido(int idCadete, int nroPedido)
     {
-        bool asignado = miCadeteria.AsignarPedido(idCadete, nroPedido);
+        bool asignado = cadeteria.AsignarPedido(idCadete, nroPedido);
         if (asignado)
         {
             return Ok("Pedido Asignado con Exito.");
@@ -63,7 +70,7 @@ public class CadeteriaController : ControllerBase
     public IActionResult CambiarEstadoPedido(int idPedido, int NuevoEstado)
     {
         // Agregar control al recibir no enteros
-        Pedido buscado = miCadeteria.BuscarPedido(idPedido);
+        Pedido buscado = cadeteria.BuscarPedido(idPedido);
         if (buscado != null)
         {
             buscado.CambiarEstado(NuevoEstado);
@@ -78,7 +85,7 @@ public class CadeteriaController : ControllerBase
     [HttpPut("CambiarCadetePedido")]
     public IActionResult CambiarCadetePedido(int idPedido, int idNuevoCadete)
     {
-        bool reasignado = miCadeteria.AsignarPedido(idNuevoCadete, idPedido);
+        bool reasignado = cadeteria.AsignarPedido(idNuevoCadete, idPedido);
         if (reasignado)
         {
             return Ok("Pedido re-asignado con Exito.");
@@ -90,3 +97,15 @@ public class CadeteriaController : ControllerBase
 
     }
 }
+
+// [ApiController]
+// [Route("api/cadeteria")]
+// public class CadeteriaController : ControllerBase
+// {
+//     private static Cadeteria miCadeteria = new Cadeteria("Mi Cadeteria", "123");
+//     private readonly ILogger<CadeteriaController> _logger;
+
+//     public CadeteriaController(ILogger<CadeteriaController> logger)
+//     {
+//         _logger = logger;
+//     }

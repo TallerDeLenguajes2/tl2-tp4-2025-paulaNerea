@@ -1,0 +1,5 @@
+[
+    {"Id": 1, "Nombre": "Cynthia", "Direccion": "Trancas", "Telefono": "3535" },
+    {"Id": 2, "Nombre": "Franco", "Direccion": "Choromoro", "Telefono": "3232" },
+    {"Id": 3, "Nombre": "Vanesa", "Direccion": "Trancas", "Telefono": "3030" }
+]

@@ -8,7 +8,7 @@ public class Cadeteria
     public string Nombre { get => nombre; set => nombre = value; }
     public string Telefono { get => telefono; set => telefono = value; }
     public List<Cadete> Cadetes { get => cadetes; }
-    public List<Pedido> Pedidos { get => pedidos; }
+    public List<Pedido> Pedidos { get => pedidos; set => pedidos = value; }
 
     public Cadeteria()
     {
@@ -18,12 +18,6 @@ public class Cadeteria
     {
         this.nombre = nombre;
         this.telefono = telefono;
-
-        // Cargar cadetes "de prueba" para probar endpoints
-        Cadetes.Add(new Cadete(1, "Juan Pérez", "Calle 123", "111-222"));
-        Cadetes.Add(new Cadete(2, "Ana López", "Av. Siempreviva", "333-444"));
-        Cadetes.Add(new Cadete(3, "Carlos Díaz", "Ruta 8", "555-666"));
-
     }
 
     //--- Manejo de Cadetes ---
@@ -54,7 +48,7 @@ public class Cadeteria
     {
         Cadete cadete = BuscarCadetePorID(id_cadete);
         Pedido pedido = BuscarPedido(nro_pedido);
-        
+
         if (cadete != null && pedido != null)
         {
             pedido.CadeteAsignado = cadete;
@@ -66,7 +60,8 @@ public class Cadeteria
         }
     }
 
-    public bool ExistePedido(int nro_pedido) {
+    public bool ExistePedido(int nro_pedido)
+    {
         return pedidos.Any(p => p.Nro == nro_pedido);
     }
 
@@ -91,7 +86,7 @@ public class Cadeteria
         }
         return 0;
     }
-    
+
     // --- Búsquedas ---
     public Cadete BuscarCadetePorID(int id)
     {
@@ -118,11 +113,21 @@ public class Cadeteria
             int totalEntregados = pedidos.Count(p => p.CadeteAsignado != null && p.CadeteAsignado.Id == cadete.Id && p.Estado == EstadoPedido.Entregado);
             Informe.Add($"{cadete.Nombre} - Envios: {totalEntregados} - Jornal a Cobrar: ${JornalACobrar(cadete.Id)}");
         }
-        float promedioEnvios = cadetes.Count > 0 ? (float) totalEnvios / cadetes.Count : 0;
+        float promedioEnvios = cadetes.Count > 0 ? (float)totalEnvios / cadetes.Count : 0;
         Informe.Add($"\n>> Promedio de envios por cadete: {promedioEnvios}");
 
         return Informe;
     }
 
+    // --- nuevos métodos para el TP5 ---
+    public void AgregarListaCadetes(List<Cadete> nuevaLista)
+    {
+        cadetes = nuevaLista;
+    }
+    
+    public void AgregarListaPedidos(List<Pedido> nuevaLista)
+    {
+        pedidos = nuevaLista;
+    }
 }
     

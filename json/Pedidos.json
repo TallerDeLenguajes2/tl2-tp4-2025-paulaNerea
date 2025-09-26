@@ -1,0 +1,14 @@
+[
+  {
+    "Nro": 22,
+    "Obs": "helado",
+    "Cliente": {
+      "Nombre": "Franco",
+      "Direccion": "Tapia",
+      "Telefono": "000",
+      "Datos": "depto"
+    },
+    "Estado": 3,
+    "CadeteAsignado": null
+  }
+]
